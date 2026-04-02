@@ -1,0 +1,48 @@
+<div class="container mt-4">
+  <h2 class="text-center mb-4">Dashboard</h2>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="card text-center border-primary shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title text-muted">Total Expenses</h5>
+          <p class="card-text fs-3 text-primary fw-bold">
+            {{ svc.totalExpense() | currency }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card text-center border-success shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title text-muted">Number of Expenses</h5>
+          <p class="card-text fs-3 text-success fw-bold">
+            {{ svc.transactionCount() }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card text-center border-warning shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title text-muted">Highest Expense</h5>
+          <p class="card-text fs-3 text-warning fw-bold">
+            {{ svc.highestExpense() | currency }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card text-center border-info shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title text-muted">Average Expense per Transaction</h5>
+          <p class="card-text fs-3 text-info fw-bold">
+            {{ svc.averageExpense() | currency }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

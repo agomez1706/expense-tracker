@@ -1,0 +1,20 @@
+<div class="container mt-4">
+  <h2 class="mb-4">All Expenses</h2>
+
+  @if (svc.expenses().length === 0) {
+    <div class="alert alert-info">
+      No expenses yet. <a routerLink="/add">Add one!</a>
+    </div>
+  }
+
+  <div class="row g-3">
+    @for (expense of svc.expenses(); track expense.id) {
+      <div class="col-md-6 col-lg-4">
+        <app-expense-item
+          [expense]="expense"
+          (deleteExpense)="onDelete($event)"
+        />
+      </div>
+    }
+  </div>
+</div>

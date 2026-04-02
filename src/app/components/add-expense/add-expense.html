@@ -1,0 +1,54 @@
+<div class="container mt-4" style="max-width: 540px;">
+  <div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+      <h5 class="mb-0">Add New Expense</h5>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="onSubmit()" #f="ngForm" novalidate>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Title</label>
+          <input
+            type="text"
+            class="form-control"
+            [class.is-invalid]="submitted() && !titleVal"
+            [(ngModel)]="titleVal"
+            name="title"
+            placeholder="e.g. Grocery run"
+          />
+          @if (submitted() && !titleVal) {
+            <div class="invalid-feedback">Title is required.</div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label fw-semibold">Amount ($)</label>
+          <input
+            type="number"
+            class="form-control"
+            [class.is-invalid]="submitted() && (!amountVal || amountVal <= 0)"
+            [(ngModel)]="amountVal"
+            name="amount"
+            placeholder="0.00"
+            min="0.01"
+            step="0.01"
+          />
+          @if (submitted() && (!amountVal || amountVal <= 0)) {
+            <div class="invalid-feedback">Enter a valid positive amount.</div>
+          }
+        </div>
+
+        <div class="mb-4">
+          <label class="form-label fw-semibold">Category</label>
+          <select class="form-select" [(ngModel)]="categoryVal" name="category">
+            @for (cat of svc.categories(); track cat) {
+              <option [value]="cat">{{ cat }}</option>
+            }
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-dark w-100">Add Expense</button>
+      </form>
+    </div>
+  </div>
+</div>
